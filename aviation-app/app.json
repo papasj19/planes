@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Wingbook",
+    "slug": "wingbook",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wingbook.prototype"
+    },
+    "android": {
+      "package": "com.wingbook.prototype"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Wingbook uses the camera to photograph planes for your collection.",
+          "photosPermission": "Wingbook uses photos you choose to identify planes.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Wingbook uses your location to show planes around you and to note where you spotted one."
+        }
+      ]
+    ]
+  }
+}
