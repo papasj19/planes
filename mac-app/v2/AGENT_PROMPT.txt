@@ -1,0 +1,43 @@
+Implement SkyBubble v2 using the existing copied SwiftUI macOS app. Do the work, build/test it, and report results; do not stop at a plan.
+
+WORKSPACE
+- Work only in mac-app/v2.
+- Project: mac-app/v2/SkyBubble/SkyBubble.xcodeproj
+- Original v1: mac-app/SkyBubble. Leave it untouched.
+- v2 starts as an identical source copy. Keep the product name SkyBubble and existing target names; this is a development copy, not a side-by-side distribution setup.
+- Read v2/SkyBubble/Documentation/{FOLDER_GUIDE,ARCHITECTURE,PRIVACY}.md and inspect the actual code before editing. Documentation may contain absolute links to v1: translate these to v2. NEXT_AGENT_CONTEXT.md at the workspace root is optional background, not required reading.
+- SwiftUI, MapKit, WidgetKit, async/await, XCTest; macOS 14 minimum. No third-party dependencies. Preserve the existing provider abstraction and geographic filtering.
+
+GOAL
+Make the app a polished, calm answer to “What’s flying around me?” Scope is main-app usability, data correctness, and visual design. Keep fictional mock data working without an account. Do not connect providers, deploy a backend, change signing, or redesign the widget. Shared-state fixes must remain compatible with the widget.
+
+1. SIMPLIFY THE MAIN EXPERIENCE
+- Replace the setup/settings-heavy sidebar with saved places, search, and Add Place. Provide rename/delete and a sensible selection after deletion.
+- Make the map the main surface, with a prominent count, location, radius, freshness, and visible Demo status for fictional data.
+- Put refresh, radius, and filters in compact accessible controls. Move preferences to the existing Settings scene; confine URLs, credentials, and licence controls to developer settings. Hide manual coordinates behind an explicit action.
+- Make adding a location distinct from editing one. Avoid accidental overwrites or duplicate saves.
+
+2. MAKE DISPLAYED DATA TRUSTWORTHY
+Confirmed source concerns to investigate and fix:
+- AppViewModel.setRadiusDisplayValue changes the selected location/label but neither refreshes the snapshot nor saves the changed location to SavedLocationStore. Keep radius, results, and persisted widget configuration consistent; debounce changes if useful.
+- refresh() can publish an old request after location/provider/filter changes. Guard result publication with full request identity or generation, and handle loading/error state correctly for overlapping requests.
+- RefreshCoordinator coalesces only by location UUID; FlightSnapshotCache also keys only by UUID. Include or validate center, radius, provider/configuration identity, and filters so incompatible cached/in-flight results cannot be reused. Never persist secrets in cache keys.
+- Filter/provider preference changes currently just persist. Update or invalidate displayed results appropriately, and prevent mock snapshots being presented as live-provider results.
+- countSummary treats a missing snapshot as zero. recordFailure creates an empty fallback snapshot without a successful fetch. Separate failure metadata from actual observations; distinguish valid zero, loading, unavailable, and cached/offline data. Preserve only compatible last-good results.
+- Enforce refresh spacing and retry-after/backoff in the app request path, not just widget checks. Keep controls informative during cooldown.
+- Freshness/stale presentation must advance while the app stays open. Check preference hydration and cold-launch widget deep links for state races.
+
+3. POLISH THE VISUAL DESIGN
+- Use restrained sky-blue accents, rounded prominent count typography, generous spacing, subtle radius shading, and readable aircraft markers.
+- Keep the map usable at smaller window sizes. Provide a compact dismissible aircraft detail card with understandable speed/altitude units, honoring unit preferences where appropriate.
+- Design distinct loading, empty, offline, stale, and unavailable states with useful recovery actions. Preserve observed timestamp, coverage note, attribution, and the informational disclaimer without cluttering the main view.
+- Support light/dark appearance, keyboard navigation, VoiceOver labels, and reduced motion. No simulated live movement or unsupported completeness claims.
+
+VALIDATION / DELIVERY
+- Add focused regression tests for radius persistence, request races, incompatible cache reuse, filter/provider changes, no-data versus zero, and retry enforcement. Use injected providers/clock/storage where useful; no live network requirement.
+- Build and run the full XCTest suite sequentially with xcodebuild: scheme SkyBubble, destination 'platform=macOS,arch=arm64', CODE_SIGNING_ALLOWED=NO. Use distinct /private/tmp/SkyBubbleV2Build and /private/tmp/SkyBubbleV2Tests derived-data paths. Both app and widget must compile.
+- Inspect the rendered app if tooling permits; exercise search/manual entry, saved-place management, radius/filter changes, failures, and rapid location switching. State clearly if visual QA or any checks could not run.
+- Update relevant v2 documentation. Report what changed, validation results, remaining limitations, and how to launch v2. Do not claim tests passed based on the old handoff.
+
+OPTIONAL SPLIT
+Prefer one implementation agent because state and UI changes overlap. If delegating, first give a state agent AppViewModel, Shared, and regression tests, with an agreed view-model API. Give a UI agent App/Views and App/Settings against that API. Use a final integration pass for build, tests, and visual QA; avoid simultaneous edits to shared files.

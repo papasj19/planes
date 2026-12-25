@@ -1,0 +1,24 @@
+{
+  "center": {
+    "latitude": 35.6762,
+    "longitude": 139.6503
+  },
+  "radius_km": 90,
+  "observed_at": "2026-08-01T15:30:00Z",
+  "aircraft": [
+    { "id": "mock-tyo-401", "callsign": "SBT401", "latitude": 35.8200, "longitude": 139.3100, "altitude_m": 9200, "ground_speed_mps": 221, "heading_degrees": 121, "on_ground": false, "last_contact": "2026-08-01T15:29:56Z" },
+    { "id": "mock-tyo-402", "callsign": "SBT402", "latitude": 35.4700, "longitude": 139.9200, "altitude_m": 8500, "ground_speed_mps": 214, "heading_degrees": 212, "on_ground": false, "last_contact": "2026-08-01T15:29:42Z" },
+    { "id": "mock-tyo-403", "callsign": "SBT403", "latitude": 36.0500, "longitude": 139.7400, "altitude_m": 11100, "ground_speed_mps": 240, "heading_degrees": 276, "on_ground": false, "last_contact": "2026-08-01T15:29:21Z" },
+    { "id": "mock-tyo-404", "callsign": "SBT404", "latitude": 35.2600, "longitude": 139.4400, "altitude_m": 6600, "ground_speed_mps": 195, "heading_degrees": 34, "on_ground": false, "last_contact": "2026-08-01T15:28:58Z" },
+    { "id": "mock-tyo-405", "callsign": "SBT405", "latitude": 35.6500, "longitude": 140.2600, "altitude_m": 7400, "ground_speed_mps": 206, "heading_degrees": 88, "on_ground": false, "last_contact": "2026-08-01T15:29:32Z" },
+    { "id": "mock-tyo-406", "callsign": "SBT406", "latitude": 36.2100, "longitude": 139.3500, "altitude_m": 9900, "ground_speed_mps": 226, "heading_degrees": 168, "on_ground": false, "last_contact": "2026-08-01T15:29:18Z" },
+    { "id": "mock-tyo-407", "callsign": "SBT407", "latitude": 35.0100, "longitude": 139.7800, "altitude_m": 5700, "ground_speed_mps": 184, "heading_degrees": 325, "on_ground": false, "last_contact": "2026-08-01T15:28:46Z" },
+    { "id": "mock-tyo-408", "callsign": "SBT408", "latitude": 35.9200, "longitude": 140.4300, "altitude_m": 10600, "ground_speed_mps": 232, "heading_degrees": 249, "on_ground": false, "last_contact": "2026-08-01T15:29:49Z" },
+    { "id": "mock-tyo-409", "callsign": "SBT409", "latitude": 35.3400, "longitude": 138.9600, "altitude_m": 8100, "ground_speed_mps": 209, "heading_degrees": 59, "on_ground": false, "last_contact": "2026-08-01T15:28:39Z" },
+    { "id": "mock-tyo-410", "callsign": "SBT410", "latitude": 36.1200, "longitude": 140.1200, "altitude_m": 9400, "ground_speed_mps": 219, "heading_degrees": 187, "on_ground": false, "last_contact": "2026-08-01T15:29:28Z" },
+    { "id": "mock-tyo-411", "callsign": "SBT411", "latitude": 35.1800, "longitude": 140.2400, "altitude_m": 6900, "ground_speed_mps": 201, "heading_degrees": 14, "on_ground": false, "last_contact": "2026-08-01T15:28:55Z" }
+  ],
+  "attribution": "Fictional mock flight data",
+  "coverage_note": "Mock fixtures are fictional and not live aircraft."
+}
+

@@ -1,0 +1,23 @@
+{
+  "center": {
+    "latitude": 51.5072,
+    "longitude": -0.1276
+  },
+  "radius_km": 90,
+  "observed_at": "2026-08-01T15:30:00Z",
+  "aircraft": [
+    { "id": "mock-lon-201", "callsign": "SBL201", "latitude": 51.6200, "longitude": -0.4500, "altitude_m": 9500, "ground_speed_mps": 226, "heading_degrees": 74, "on_ground": false, "last_contact": "2026-08-01T15:29:52Z" },
+    { "id": "mock-lon-202", "callsign": "SBL202", "latitude": 51.3100, "longitude": 0.0800, "altitude_m": 8100, "ground_speed_mps": 217, "heading_degrees": 152, "on_ground": false, "last_contact": "2026-08-01T15:29:44Z" },
+    { "id": "mock-lon-203", "callsign": "SBL203", "latitude": 51.8400, "longitude": 0.1500, "altitude_m": 10400, "ground_speed_mps": 231, "heading_degrees": 238, "on_ground": false, "last_contact": "2026-08-01T15:29:18Z" },
+    { "id": "mock-lon-204", "callsign": "SBL204", "latitude": 51.1300, "longitude": -0.7100, "altitude_m": 6200, "ground_speed_mps": 194, "heading_degrees": 301, "on_ground": false, "last_contact": "2026-08-01T15:28:57Z" },
+    { "id": "mock-lon-205", "callsign": "SBL205", "latitude": 51.4100, "longitude": 0.6200, "altitude_m": 7200, "ground_speed_mps": 208, "heading_degrees": 17, "on_ground": false, "last_contact": "2026-08-01T15:29:10Z" },
+    { "id": "mock-lon-206", "callsign": "SBL206", "latitude": 51.9400, "longitude": -0.2600, "altitude_m": 11200, "ground_speed_mps": 239, "heading_degrees": 189, "on_ground": false, "last_contact": "2026-08-01T15:29:03Z" },
+    { "id": "mock-lon-207", "callsign": "SBL207", "latitude": 51.0400, "longitude": 0.2300, "altitude_m": 5700, "ground_speed_mps": 181, "heading_degrees": 45, "on_ground": false, "last_contact": "2026-08-01T15:28:49Z" },
+    { "id": "mock-lon-208", "callsign": "SBL208", "latitude": 51.6900, "longitude": 0.8200, "altitude_m": 9900, "ground_speed_mps": 224, "heading_degrees": 268, "on_ground": false, "last_contact": "2026-08-01T15:29:24Z" },
+    { "id": "mock-lon-209", "callsign": "SBL209", "latitude": 51.2300, "longitude": -1.0200, "altitude_m": 8600, "ground_speed_mps": 213, "heading_degrees": 335, "on_ground": false, "last_contact": "2026-08-01T15:28:44Z" },
+    { "id": "mock-lon-210", "callsign": "SBL210", "latitude": 52.0100, "longitude": 0.4200, "altitude_m": 9300, "ground_speed_mps": 219, "heading_degrees": 121, "on_ground": false, "last_contact": "2026-08-01T15:29:33Z" }
+  ],
+  "attribution": "Fictional mock flight data",
+  "coverage_note": "Mock fixtures are fictional and not live aircraft."
+}
+

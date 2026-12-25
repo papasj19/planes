@@ -1,0 +1,20 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# SwiftPM / tooling
+.build/
+.swiftpm/
+
+# Local-only SkyBubble credentials and provider experiments
+Config/SkyBubbleDeveloperConfiguration.local.json
+Config/*.local.json
+*.secret
+*.key
+*.p8
+
+# App/runtime logs
+*.log
+

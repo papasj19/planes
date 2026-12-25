@@ -1,0 +1,25 @@
+{
+  "center": {
+    "latitude": 40.7128,
+    "longitude": -74.0060
+  },
+  "radius_km": 100,
+  "observed_at": "2026-08-01T15:30:00Z",
+  "aircraft": [
+    { "id": "mock-nyc-301", "callsign": "SBN301", "latitude": 40.9000, "longitude": -73.7800, "altitude_m": 10200, "ground_speed_mps": 233, "heading_degrees": 203, "on_ground": false, "last_contact": "2026-08-01T15:29:54Z" },
+    { "id": "mock-nyc-302", "callsign": "SBN302", "latitude": 40.5400, "longitude": -74.3300, "altitude_m": 7800, "ground_speed_mps": 211, "heading_degrees": 67, "on_ground": false, "last_contact": "2026-08-01T15:29:41Z" },
+    { "id": "mock-nyc-303", "callsign": "SBN303", "latitude": 41.1400, "longitude": -73.9500, "altitude_m": 11600, "ground_speed_mps": 245, "heading_degrees": 281, "on_ground": false, "last_contact": "2026-08-01T15:29:20Z" },
+    { "id": "mock-nyc-304", "callsign": "SBN304", "latitude": 40.2200, "longitude": -73.8200, "altitude_m": 6100, "ground_speed_mps": 188, "heading_degrees": 9, "on_ground": false, "last_contact": "2026-08-01T15:28:59Z" },
+    { "id": "mock-nyc-305", "callsign": "SBN305", "latitude": 40.7200, "longitude": -74.7800, "altitude_m": 8400, "ground_speed_mps": 218, "heading_degrees": 146, "on_ground": false, "last_contact": "2026-08-01T15:29:25Z" },
+    { "id": "mock-nyc-306", "callsign": "SBN306", "latitude": 41.3000, "longitude": -74.3100, "altitude_m": 9700, "ground_speed_mps": 224, "heading_degrees": 312, "on_ground": false, "last_contact": "2026-08-01T15:29:12Z" },
+    { "id": "mock-nyc-307", "callsign": "SBN307", "latitude": 40.1600, "longitude": -74.6000, "altitude_m": 7000, "ground_speed_mps": 201, "heading_degrees": 35, "on_ground": false, "last_contact": "2026-08-01T15:28:51Z" },
+    { "id": "mock-nyc-308", "callsign": "SBN308", "latitude": 40.9900, "longitude": -73.1900, "altitude_m": 10500, "ground_speed_mps": 236, "heading_degrees": 258, "on_ground": false, "last_contact": "2026-08-01T15:29:47Z" },
+    { "id": "mock-nyc-309", "callsign": "SBN309", "latitude": 39.9800, "longitude": -74.0500, "altitude_m": 5400, "ground_speed_mps": 178, "heading_degrees": 97, "on_ground": false, "last_contact": "2026-08-01T15:28:44Z" },
+    { "id": "mock-nyc-310", "callsign": "SBN310", "latitude": 41.0500, "longitude": -74.9200, "altitude_m": 8900, "ground_speed_mps": 216, "heading_degrees": 177, "on_ground": false, "last_contact": "2026-08-01T15:29:30Z" },
+    { "id": "mock-nyc-311", "callsign": "SBN311", "latitude": 40.4100, "longitude": -73.1400, "altitude_m": 9300, "ground_speed_mps": 222, "heading_degrees": 231, "on_ground": false, "last_contact": "2026-08-01T15:29:09Z" },
+    { "id": "mock-nyc-312", "callsign": "SBN312", "latitude": 41.4100, "longitude": -73.6400, "altitude_m": 12100, "ground_speed_mps": 247, "heading_degrees": 294, "on_ground": false, "last_contact": "2026-08-01T15:28:36Z" }
+  ],
+  "attribution": "Fictional mock flight data",
+  "coverage_note": "Mock fixtures are fictional and not live aircraft."
+}
+

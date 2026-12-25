@@ -1,0 +1,25 @@
+{
+  "center": {
+    "latitude": 41.3874,
+    "longitude": 2.1686
+  },
+  "radius_km": 80,
+  "observed_at": "2026-08-01T15:30:00Z",
+  "aircraft": [
+    { "id": "mock-bcn-101", "callsign": "SBC101", "latitude": 41.5100, "longitude": 2.0400, "altitude_m": 9200, "ground_speed_mps": 221, "heading_degrees": 184, "on_ground": false, "last_contact": "2026-08-01T15:29:48Z" },
+    { "id": "mock-bcn-102", "callsign": "SBC102", "latitude": 41.2500, "longitude": 2.3200, "altitude_m": 7600, "ground_speed_mps": 205, "heading_degrees": 41, "on_ground": false, "last_contact": "2026-08-01T15:29:35Z" },
+    { "id": "mock-bcn-103", "callsign": "SBC103", "latitude": 41.6300, "longitude": 2.1900, "altitude_m": 11000, "ground_speed_mps": 236, "heading_degrees": 266, "on_ground": false, "last_contact": "2026-08-01T15:29:30Z" },
+    { "id": "mock-bcn-104", "callsign": "SBC104", "latitude": 41.1800, "longitude": 1.8800, "altitude_m": 6400, "ground_speed_mps": 198, "heading_degrees": 317, "on_ground": false, "last_contact": "2026-08-01T15:28:54Z" },
+    { "id": "mock-bcn-105", "callsign": "SBC105", "latitude": 41.4200, "longitude": 2.5600, "altitude_m": 8700, "ground_speed_mps": 212, "heading_degrees": 92, "on_ground": false, "last_contact": "2026-08-01T15:29:14Z" },
+    { "id": "mock-bcn-106", "callsign": "SBC106", "latitude": 41.7100, "longitude": 1.9500, "altitude_m": 10100, "ground_speed_mps": 229, "heading_degrees": 153, "on_ground": false, "last_contact": "2026-08-01T15:28:45Z" },
+    { "id": "mock-bcn-107", "callsign": "SBC107", "latitude": 40.9800, "longitude": 2.0500, "altitude_m": 5500, "ground_speed_mps": 187, "heading_degrees": 11, "on_ground": false, "last_contact": "2026-08-01T15:29:00Z" },
+    { "id": "mock-bcn-108", "callsign": "SBC108", "latitude": 41.3400, "longitude": 1.5800, "altitude_m": 11800, "ground_speed_mps": 241, "heading_degrees": 241, "on_ground": false, "last_contact": "2026-08-01T15:28:50Z" },
+    { "id": "mock-bcn-109", "callsign": "SBC109", "latitude": 41.8800, "longitude": 2.4200, "altitude_m": 6900, "ground_speed_mps": 203, "heading_degrees": 207, "on_ground": false, "last_contact": "2026-08-01T15:29:22Z" },
+    { "id": "mock-bcn-110", "callsign": "SBC110", "latitude": 41.0600, "longitude": 2.6400, "altitude_m": 9900, "ground_speed_mps": 230, "heading_degrees": 72, "on_ground": false, "last_contact": "2026-08-01T15:28:40Z" },
+    { "id": "mock-bcn-111", "callsign": "SBC111", "latitude": 41.5300, "longitude": 2.8400, "altitude_m": 8400, "ground_speed_mps": 215, "heading_degrees": 128, "on_ground": false, "last_contact": "2026-08-01T15:29:17Z" },
+    { "id": "mock-bcn-112", "callsign": "SBC112", "latitude": 40.8500, "longitude": 1.9200, "altitude_m": 7300, "ground_speed_mps": 208, "heading_degrees": 354, "on_ground": false, "last_contact": "2026-08-01T15:29:11Z" }
+  ],
+  "attribution": "Fictional mock flight data",
+  "coverage_note": "Mock fixtures are fictional and not live aircraft."
+}
+

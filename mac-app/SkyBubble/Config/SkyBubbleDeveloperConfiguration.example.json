@@ -1,0 +1,9 @@
+{
+  "provider_name": "Example Authorized Development Provider",
+  "api_base_url": "https://api.example.com",
+  "credential_keychain_service": "com.example.SkyBubble.development-provider",
+  "credential_keychain_account": "developer-api-token",
+  "licence_confirmed": false,
+  "notes": "Copy to SkyBubbleDeveloperConfiguration.local.json for local experiments only. Do not commit real provider credentials or enable direct access without written licence confirmation."
+}
+

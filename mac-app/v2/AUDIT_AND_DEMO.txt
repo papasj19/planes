@@ -1,0 +1,83 @@
+SkyBubble audit and demo plan — 28 November 2026
+
+STATUS
+This review observed active edits in v2. Findings describe the source snapshots read around 13:08–13:12 Europe/Madrid, not a completed v2 release. No application source was edited by this audit. v1 was left unchanged.
+
+Verification performed:
+- v1: xcodebuild test succeeded; all 15 XCTest cases passed (2 cache, 10 geography, 3 provider decoding). App and embedded widget compiled as part of this run.
+- The initial sandboxed test run could not connect to com.apple.testmanagerd.control; rerunning with test-service access succeeded.
+- v2 initial build failed while AppViewModel.swift was temporarily absent during editing.
+- A subsequent v2 test run failed compiling CacheTests.swift: UUID arguments no longer match FlightRequestIdentity; optional snapshot access was not updated. No v2 tests executed successfully in that run.
+- Compiled and executed a standalone probe against a copied v2 Shared folder. Reproduced all five behaviors below. The probe does not touch app preferences; it uses a temporary UserDefaults suite and removes it afterwards.
+- No rendered-app, desktop-widget, accessibility, signed-install, live-provider, or backend QA completed. Automated tests alone cannot establish that nothing will break.
+
+REPRODUCED ISSUES TO FIX
+1. High: unsafe numeric display path. ProviderAircraftRecord.aircraftPosition accepts any finite altitude/speed/heading, including altitude 1e100. FlightMapView converts these values directly to Int, which cannot represent them and can trap. Validate physical ranges and use safe formatting/conversion. Test extreme finite values, negatives where invalid, and bad headings.
+   Files: Shared/Geography/AircraftFilter.swift; App/Views/FlightMapView.swift.
+
+2. High: duplicate filtering can resurrect an older position. The filter excludes ground/outside-radius records before choosing the newest record per aircraft. With an older airborne observation and a newer landed observation, it counts the old observation. Select the latest valid observation first, then apply radius, ground, altitude, and age predicates. Test newest-ground and newest-outside-radius cases.
+   File: Shared/Geography/AircraftFilter.swift.
+
+3. Medium: future contact dates pass freshness checks. A record dated tomorrow was accepted. Define a small clock-skew allowance and reject implausible observation/contact times. Keep the original observation timestamp for display.
+   Files: Shared/Geography/AircraftFilter.swift; Shared/Networking/ProxyResponse.swift.
+
+4. Medium, partial v2: stale-filter changes share a cache/request identity. Changing staleRecordThresholdMinutes from 20 to 5 left FlightRequestIdentity equal. A filtered snapshot can therefore be reused under incompatible rules. Include the threshold in identity, or cache raw observations and reapply all filters; invalidate visible results on this setting change.
+   Files: Shared/Caching/FlightSnapshotCache.swift; App/ViewModels/AppViewModel.swift.
+
+5. Medium, partial v2: deleting all saved places does not persist. Saving [] then loading returns four default locations. Distinguish an absent store from an intentionally empty store, and define no-location behavior in both app and widget.
+   File: Shared/Caching/SavedLocationStore.swift.
+
+ADDITIONAL SOURCE-REVIEW FOLLOW-UPS
+- The proxy accepts response center/radius without checking them against the request. Reject or normalize mismatched geography before filtering/counting.
+- HTTPClient checks response size after fully downloading the body. For a real backend, enforce the limit while receiving data and test redirects, MIME/status failures, timeout, and Retry-After through URLProtocol doubles.
+- Validate data-source changes, cache isolation, and older cache migration. v1/v2 retain the same identifiers and preference domain; folders alone do not isolate runtime data. For side-by-side demos, give v2 its own development identifiers/storage consistently across app and widget.
+- Complete updated cache tests and add view-model tests for delayed responses, radius persistence, filter/provider changes, clear-cache during an active request, and cold-launch deep links.
+- Review actor reentrancy around the coordinator's awaited cooldown check before inFlight registration; test that concurrent identical requests really produce one fetch.
+- WidgetKit and the app are separate processes: actor isolation alone does not serialize their shared UserDefaults read/modify/write operations.
+- Test saved widget locations after rename/radius changes/deletion; resolve current storage by ID rather than trusting old entity fields.
+
+NEXT MILESTONES
+1. Finish v2 integration and get app, widget, and tests compiling together.
+2. Fix the reproduced issues and add regression cases, including an explicit successful-zero vs unavailable check.
+3. Run the manual matrix below against one stable build. Record actual results and screenshots; do not carry forward old passing claims.
+4. Prepare a demo build with fictional data and clear Demo labeling. Resolve signing/App Group and provider/backend requirements before external release or live-data claims.
+
+RUN / TEST
+Open mac-app/v2/SkyBubble/SkyBubble.xcodeproj in Xcode. Choose the SkyBubble scheme and My Mac, then Run. Keep Mock mode selected. Current v2 must finish compiling first. Select a signing team if required.
+
+From mac-app/v2/SkyBubble:
+xcodebuild -project SkyBubble.xcodeproj -scheme SkyBubble -destination 'platform=macOS,arch=arm64' -derivedDataPath /private/tmp/SkyBubbleV2Build CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project SkyBubble.xcodeproj -scheme SkyBubble -destination 'platform=macOS,arch=arm64' -derivedDataPath /private/tmp/SkyBubbleV2Tests CODE_SIGNING_ALLOWED=NO test
+
+Run sequentially. Existing v1 can be opened from mac-app/SkyBubble/SkyBubble.xcodeproj as a baseline prototype, with the known limitations above. Avoid running both copies simultaneously with their current shared identities.
+
+MANUAL ACCEPTANCE MATRIX
+- Fresh launch: clear Demo indicator, sensible selected place, no false zero while loading.
+- Places: search/add, manual coordinates, invalid input, rename, duplicate handling, delete, delete last place; quit/reopen and verify persistence.
+- Radius: 10/50/250 km, switch to miles, rapid slider changes; circle, label, count, stored radius, and widget must agree.
+- Filters: ground/altitude/stale threshold; count changes correctly and no stale incompatible result survives.
+- Races: switch cities/providers quickly during delayed requests; final count belongs only to the selected request.
+- States: deterministic provider doubles for zero, populated, timeout, 429, offline-with-cache, offline-without-cache, stale, malformed payload. Disabling Wi-Fi does NOT test mock-provider failure.
+- Time: keep app open across freshness/stale/cooldown boundaries; sleep/wake and reopen.
+- Display: light/dark, narrow window, long place names, dense traffic, high-latitude radius framing, keyboard-only use, VoiceOver, reduced motion.
+- Widgets: actual small/medium desktop instances, source/status/age/units, app closed, no data, stale data, updated/deleted place, and cold-launch tap-through. Requires correctly configured signing/App Group for meaningful integration QA.
+
+90-SECOND SHOWCASE
+1. Begin on Barcelona at 50 km with a populated fictional fixture. Explain: “A glanceable view of the latest available aircraft around a place; this build uses demo data.”
+2. Show the count, geographic radius, observed time, and an aircraft detail.
+3. Switch to another fixture city, then change radius and one filter after those interactions pass testing.
+4. Show the desktop widget and tap into the same place only after widget integration is verified.
+5. Show a deterministic offline/cached state, demonstrating that unavailable data never becomes a false zero.
+Capture a short screen recording plus three stills: main view, aircraft detail, desktop widget. Use Barcelona/London/New York/Tokyo; arbitrary cities may have no mock fixture traffic. Map/search still depend on MapKit services.
+
+QUALITY-OF-LIFE PRIORITIES
+Next: Reset map to radius, search shortcut (Cmd-F), escape-to-dismiss details, radius presets, undo delete, clear refresh/cooldown feedback, restore last place/window state.
+Then: nearest-aircraft list linked to map selection, distance/bearing from selected center, optional menu-bar glance view, widget setup walkthrough, proper app icon, shareable summary image with Demo/source/timestamp labeling.
+Later: favorites ordering and privacy-safe export/import of saved places. Avoid adding long-term individual-aircraft histories or implied real-time animation.
+
+EVIDENCE
+v1 passing log: /private/tmp/SkyBubbleAuditV1TestsUnsandboxed.log
+v2 build log: /private/tmp/SkyBubbleAuditBuild.log
+v2 failed test log: /private/tmp/SkyBubbleAuditV2Tests.log
+Standalone probe: /private/tmp/SkyBubbleAuditProbe/Probe.swift (copied source under Shared/; executable probe).
+Temporary evidence may be removed by the OS; this report preserves the findings.
